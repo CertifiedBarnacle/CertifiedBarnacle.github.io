@@ -6,7 +6,4 @@
 .notice p{margin:0 0 6px;line-height:1.75;}
 .notice p:last-child{margin-bottom:0;}
 .btn-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0;}
-.mirror-hint{background:var(--toolbar-bg);border-bottom:1px solid var(--toolbar-border);color:var(--toolbar-text);
-  font-size:calc(11px * var(--font-ratio));line-height:1.65;padding:5px 14px;text-align:center;overflow-wrap:anywhere;}
-.mirror-hint strong{color:inherit;}
-.mirror-hint a{color:inherit;text-decoration:underline;text-underline-offset:2px;}
+.home-notice .notice-text{overflow-wrap:anywhere;}
