@@ -1,6 +1,8 @@
 /* 静态页补充样式：主体视觉全部复用主站 styles.css（assets/xp.css）。
-   浏览器启用脚本时隐藏先期直出内容，由主站脚本在原位渲染同一套界面。 */
+   静态正文默认隐藏，仅在脚本 8 秒仍未就绪时作为兜底显示；
+   脚本正常接管时移除 static-ssr，动态渲染的内容随之呈现，避免新旧内容闪现。 */
 .js-ssr .static-ssr{display:none;}
+.js-ssr.ssr-fallback .static-ssr{display:block;}
 .toolbar-row a.fav{color:inherit;text-decoration:none;white-space:nowrap;}
 .toolbar-row a.fav:hover{text-decoration:underline;}
 .notice p{margin:0 0 6px;line-height:1.75;}
