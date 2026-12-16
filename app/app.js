@@ -157,7 +157,7 @@
   function home() {
     var s=C.stats;
     var html=crumb([{label:'主页'}])+heading('极乐迪斯科文案库','The Final Cut · 游戏原始文本 · 官方简体中文与英文对照');
-    html+='<div class="notice home-notice"><img class="notice-icon" src="'+APP_BASE+'assets/icons/xp-warning.svg" alt=""><div class="notice-text">馆藏文案来源于游戏数据库与官方语言包。该网站仅用于收录、查找思维、对话、物品等文案，不提供游戏攻略帮助。<br>总而言之，如果你还不希望被剧透，请先不要访问此网站。</div></div>';
+    html+='<div class="notice home-notice"><img class="notice-icon" src="'+APP_BASE+'assets/icons/xp-warning.svg" alt=""><div class="notice-text">馆藏文案来源于游戏数据库与官方语言包。该网站仅用于收录、查找思维、对话、物品等文案，不提供游戏攻略帮助。<br>总而言之，如果你还不希望被剧透，请先不要访问此网站。<br>访问提示：本站托管于 GitHub Pages，国内网络下检索可能较慢；如遇加载缓慢，可改用镜像站：<a href="https://revachol-archive-64975.app.workbuddy.host/?sharecode=Q4N34A3JBQ" target="_blank" rel="noopener">https://revachol-archive-64975.app.workbuddy.host/?sharecode=Q4N34A3JBQ</a>。</div></div>';
     html+='<div class="stat-grid">';
     html+=stat('地点名称',s.areas,'areas')+stat('任务',s.tasks,'tasks')+stat('对话组',s.locations,'locations')+stat('场景交互点',s.orbGroups,'orbs')+stat('角色',s.characters,'actors')+stat('可对话物体',s.interactables,'interactables')+stat('其他',s.otherActors,'other-actors')+stat('技能',s.skills,'skills')+stat('思维',s.thoughts,'thoughts')+stat('物品',s.items,'items')+stat('结局报刊',s.newspapers,'newspapers')+stat('彩蛋文本',s.easterEggs,'eastereggs')+'</div>';
     html+='<div class="rblock"><div class="rh">浏览馆藏</div><div class="task-list">';
