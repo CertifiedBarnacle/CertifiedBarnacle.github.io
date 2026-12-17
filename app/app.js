@@ -469,7 +469,15 @@
       C.codeGroups.forEach(function(l){if(match(l.name.zh,l.name.en))out.push({type:'内部代码对话',title:display(l.name),zh:'',en:'',route:'codegroup/'+encodeURIComponent(l.name.en),location:display(l.name),locationOrder:l.gameOrder});});
       C.areas.forEach(function(a,i){if(match(a.name.zh,a.name.en))out.push({type:'地点名称',title:display(a.name),zh:'',en:'',route:'areas/'+i});});
     }
-    if(scope==='all'||scope==='tasks')C.conversations.forEach(function(c){if(c.isTask)add('任务',c.title,c.description,'conv/'+c.id,null,{location:display(c.location),conversation:display(c.title),gameOrder:c.gameOrder,locationOrder:c.gameOrder});});
+    if(scope==='all'||scope==='tasks')C.conversations.forEach(function(c){
+      if(c.isTask){
+        add('任务',c.title,c.description,'conv/'+c.id,null,{location:display(c.location),conversation:display(c.title),gameOrder:c.gameOrder,locationOrder:c.gameOrder});
+        (c.subtasks||[]).forEach(function(s){add('子任务',c.title,s.text,'conv/'+c.id,null,{location:display(c.location),conversation:display(c.title),gameOrder:c.gameOrder,locationOrder:c.gameOrder});});
+      }else if(scope==='all'&&c.entryCount>0&&c.groupType!=='hidden'){
+        var dt=c.groupType==='easteregg'?'彩蛋文本':c.groupType==='orb'?'场景交互点文本':'对话组说明';
+        add(dt,c.title,c.description,'conv/'+c.id,null,{location:display(c.location),conversation:display(c.title),gameOrder:c.gameOrder,locationOrder:c.gameOrder});
+      }
+    });
     if(scope==='all'||scope==='other'){
       C.newspapers.forEach(function(n,i){add('报刊',n.title,n.description,'newspapers/'+i);});
       C.archetypes.forEach(function(a,i){add('人物原型',a.name,a.description,'archetypes/'+i);});
