@@ -383,14 +383,14 @@
   .result .speaker{
     color:#0a3e8c; font-weight:bold; font-size:calc(12px * var(--font-ratio)); margin-bottom:3px;
   }
-  .result .zh{
-    font-size:calc(13px * var(--font-ratio)); line-height:1.6; color:#000;
+  .result .game-text.primary{
+    font-size:calc(13px * var(--font-ratio)); line-height:1.6; color:#000; font-style:normal; margin-top:0;
   }
-  .result .zh mark{
+  .result .game-text.alt{
+    font-size:calc(12px * var(--font-ratio)); color:#5f6d7a; line-height:1.5; margin-top:3px;
+  }
+  .result .game-text mark{
     background:#fff3a8; color:#000; padding:0 1px;
-  }
-  .result .en{
-    font-size:calc(12px * var(--font-ratio)); color:#777; font-style:italic; line-height:1.5; margin-top:3px;
   }
 
   /* 分页 */
@@ -480,8 +480,8 @@
     .statusbar{flex-wrap:wrap; font-size:calc(10px * var(--font-ratio));}
     .statusbar span{padding:1px 8px;}
     /* 条目文字稍大便于阅读 */
-    .entry .zh, .result .zh{font-size:calc(14px * var(--font-ratio));}
-    .entry .en, .result .en{font-size:calc(12px * var(--font-ratio));}
+    .entry .game-text.primary, .result .game-text.primary{font-size:calc(14px * var(--font-ratio));}
+    .entry .game-text.alt, .result .game-text.alt{font-size:calc(12px * var(--font-ratio));}
     .result .rmeta{flex-wrap:wrap; gap:6px;}
     .result .eid{margin-left:0; flex-basis:100%;}
     /* 搜索建议/筛选项内边距调整 */
@@ -544,8 +544,11 @@ a{color:#0b3f8f;cursor:pointer;}
 .detail-head h1{color:#0a3e8c;font-size:calc(18px * var(--font-ratio));margin-bottom:4px;}
 .detail-head .english-name{color:#66788a;font-size:calc(12px * var(--font-ratio));margin-bottom:8px;}
 .game-text{white-space:pre-wrap;line-height:1.8;overflow-wrap:anywhere;}
-.game-text.zh{color:#111;font-size:calc(13px * var(--font-ratio));}
-.game-text.en{color:#707a86;font-size:calc(12px * var(--font-ratio));font-style:italic;margin-top:7px;}
+.game-text.primary{color:#111;font-size:calc(13px * var(--font-ratio));font-style:normal;line-height:1.8;}
+.game-text.alt{color:#5f6d7a;font-size:calc(12px * var(--font-ratio));font-style:normal;margin-top:6px;}
+.game-text.en.alt{font-style:italic;}
+.game-text.hant.alt{color:#3f5265;}
+.game-text.ja.alt{color:#475c70;}
 .entry{margin-bottom:9px;}
 .entry .entry-top{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
 .entry .entry-top .speaker{margin:0;flex:1;}
@@ -566,12 +569,16 @@ a{color:#0b3f8f;cursor:pointer;}
 mark{background:#fff3a8;color:#000;padding:0 1px;}
 .empty{color:#758392;padding:20px 4px;font-size:calc(12px * var(--font-ratio));}
 .mono{font-family:"Courier New",monospace;font-size:calc(10px * var(--font-ratio));color:#8994a0;}
-body.hide-en .en,body.hide-en .english-name{display:none!important;}
+body.hide-en .game-text.en.alt{display:none!important;}body.hide-hant .game-text.hant.alt{display:none!important;}body.hide-ja .game-text.ja.alt{display:none!important;}
 body.hide-id .eid,body.hide-id .mono,body.hide-id .articy{display:none!important;}
 .pager{flex-wrap:wrap;}
 .about-table{border-collapse:collapse;width:100%;background:#fff;font-size:calc(11px * var(--font-ratio));}
 .about-table td{border:1px solid #c8d6e4;padding:6px 8px;vertical-align:top;line-height:1.6;}
 .about-table td:first-child{width:150px;font-weight:bold;color:#0a3e8c;}
+.credit{margin:14px 0 4px;padding:10px 13px;border:1px solid #c8d6e4;border-left:4px solid #3c7fb1;background:#f4f8fd;line-height:1.9;color:#2a3c50;}
+.credit-line{font-size:calc(11px * var(--font-ratio));}
+.credit-line:first-child{font-weight:bold;color:#0a3e8c;}
+.credit-line+.credit-line{color:#405468;}
 .index-columns{columns:2;column-gap:24px;}
 .index-columns .rblock{break-inside:avoid;}
 @media(max-width:860px){#sidebar{flex:none;width:100%;}.detail-head{flex-wrap:wrap;}.index-columns{columns:1;}.theme-picker{margin-left:0;}}
@@ -687,3 +694,8 @@ body.hide-id .eid,body.hide-id .mono,body.hide-id .articy{display:none!important
   .home-notice .notice-icon{flex-basis:32px;width:32px;height:32px;}
 }
 
+
+/* ===== 三语对照与英文界面补充 ===== */
+.speaker-alt{display:inline-block;margin-left:4px;color:#66788a;font-size:calc(11px * var(--font-ratio));font-weight:normal;font-family:"Courier New",monospace;overflow-wrap:anywhere;}
+.english-name.alt-names{overflow-wrap:anywhere;line-height:1.6;}
+#sidebar .links a{overflow-wrap:anywhere;}

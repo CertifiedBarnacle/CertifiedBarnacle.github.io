@@ -33,15 +33,15 @@
       <span class="winbtn close" title="关闭"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="square"/></svg></span>
     </div>
     <nav class="toolbar">
-      <span class="navbtn" id="backBtn"><svg><use href="#i-back"/></svg>上一步</span>
-      <span class="navbtn" id="forwardBtn"><svg><use href="#i-forward"/></svg>前进</span>
-      <a class="navbtn" data-route="home" href="#home"><svg><use href="#i-home"/></svg>主页</a>
-      <a class="navbtn" data-route="index" href="#index"><svg><use href="#i-book"/></svg>索引</a>
-      <a class="navbtn" data-route="favorites" href="#favorites"><svg><use href="#i-star"/></svg>收藏夹</a>
-      <a class="navbtn" data-route="history" href="#history"><svg><use href="#i-clock"/></svg>历史</a>
-      <a class="navbtn" data-route="support" href="#support"><svg><use href="#i-help"/></svg>支持</a>
-      <a class="navbtn" data-route="options" href="#options"><svg><use href="#i-gear"/></svg>选项</a>
-      <span class="theme-picker">主题
+      <span class="navbtn" id="backBtn"><svg><use href="#i-back"/></svg><span class="lbl">上一步</span></span>
+      <span class="navbtn" id="forwardBtn"><svg><use href="#i-forward"/></svg><span class="lbl">前进</span></span>
+      <a class="navbtn" data-route="home" href="#home"><svg><use href="#i-home"/></svg><span class="lbl">主页</span></a>
+      <a class="navbtn" data-route="index" href="#index"><svg><use href="#i-book"/></svg><span class="lbl">索引</span></a>
+      <a class="navbtn" data-route="favorites" href="#favorites"><svg><use href="#i-star"/></svg><span class="lbl">收藏夹</span></a>
+      <a class="navbtn" data-route="history" href="#history"><svg><use href="#i-clock"/></svg><span class="lbl">历史</span></a>
+      <a class="navbtn" data-route="support" href="#support"><svg><use href="#i-help"/></svg><span class="lbl">支持</span></a>
+      <a class="navbtn" data-route="options" href="#options"><svg><use href="#i-gear"/></svg><span class="lbl">选项</span></a>
+      <span class="theme-picker"><span class="theme-label">主题</span>
         <select id="themeSelect">
           <option value="default">Luna 蓝</option><option value="olive">Luna 橄榄绿</option>
           <option value="silver">Luna 银色</option><option value="classic">Windows 经典</option>
@@ -64,7 +64,7 @@
       <aside class="leftcol" id="sidebar"></aside>
       <section class="rightcol" id="main" aria-live="polite"></section>
     </div>
-    <footer class="statusbar"><span id="statusText">就绪</span><span id="statusCount"></span><span>中文为主 / 英文对照</span></footer>
+    <footer class="statusbar"><span id="statusText">就绪</span><span id="statusCount"></span><span id="langStatus">当前为中文语言，已勾选繁体中文、日文、英文对照</span></footer>
   </main>
 </div>
 <script>window.DE_DIALOGUES={};window.DE_SEARCH=[];</script>

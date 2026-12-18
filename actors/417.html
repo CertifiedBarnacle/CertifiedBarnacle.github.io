@@ -2,9 +2,9 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<script>(function(){document.documentElement.classList.add("js-ssr");setTimeout(function(){if(!window.DE_BOOTED)document.documentElement.classList.add("ssr-fallback");},8000);})();</script>
+<script>(function(){if(/(^|\.)workbuddy\.host$/.test(location.hostname))document.documentElement.classList.add("mirror-host");document.documentElement.classList.add("js-ssr");setTimeout(function(){if(!window.DE_BOOTED)document.documentElement.classList.add("ssr-fallback");},8000);})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<style>.static-ssr{display:none!important;}html.ssr-fallback .static-ssr{display:block!important;}</style>
+<style>.static-ssr{display:none!important;}html.ssr-fallback .static-ssr{display:block!important;}html.ssr-fallback .eid{display:none!important;}.mirror-host .mirror-tip{display:none!important;}</style>
 <title>鬼祟玲珑 · 技能 · 瑞瓦肖城档案馆</title>
 <meta name="description" content="Sneak under their noses. Stun with immense panache.">
 <link rel="canonical" href="https://certifiedbarnacle.github.io/actors/417.html">
@@ -42,15 +42,15 @@
       <span class="winbtn close" title="关闭"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="square"/></svg></span>
     </div>
     <nav class="toolbar" aria-label="站点导航">
-      <span class="navbtn" id="backBtn"><svg><use href="#i-back"/></svg>上一步</span>
-      <span class="navbtn" id="forwardBtn"><svg><use href="#i-forward"/></svg>前进</span>
-      <a class="navbtn" data-route="home" href="../index.html"><svg><use href="#i-home"/></svg>主页</a>
-      <a class="navbtn" data-route="index" href="../app/index.html#index"><svg><use href="#i-book"/></svg>索引</a>
-      <a class="navbtn" data-route="favorites" href="../app/index.html#favorites"><svg><use href="#i-star"/></svg>收藏夹</a>
-      <a class="navbtn" data-route="history" href="../app/index.html#history"><svg><use href="#i-clock"/></svg>历史</a>
-      <a class="navbtn" data-route="support" href="../app/index.html#support"><svg><use href="#i-help"/></svg>支持</a>
-      <a class="navbtn" data-route="options" href="../app/index.html#options"><svg><use href="#i-gear"/></svg>选项</a>
-      <span class="theme-picker">主题
+      <span class="navbtn" id="backBtn"><svg><use href="#i-back"/></svg><span class="lbl">上一步</span></span>
+      <span class="navbtn" id="forwardBtn"><svg><use href="#i-forward"/></svg><span class="lbl">前进</span></span>
+      <a class="navbtn" data-route="home" href="../index.html"><svg><use href="#i-home"/></svg><span class="lbl">主页</span></a>
+      <a class="navbtn" data-route="index" href="../app/index.html#index"><svg><use href="#i-book"/></svg><span class="lbl">索引</span></a>
+      <a class="navbtn" data-route="favorites" href="../app/index.html#favorites"><svg><use href="#i-star"/></svg><span class="lbl">收藏夹</span></a>
+      <a class="navbtn" data-route="history" href="../app/index.html#history"><svg><use href="#i-clock"/></svg><span class="lbl">历史</span></a>
+      <a class="navbtn" data-route="support" href="../app/index.html#support"><svg><use href="#i-help"/></svg><span class="lbl">支持</span></a>
+      <a class="navbtn" data-route="options" href="../app/index.html#options"><svg><use href="#i-gear"/></svg><span class="lbl">选项</span></a>
+      <span class="theme-picker"><span class="theme-label">主题</span>
         <select id="themeSelect" aria-label="界面主题">
           <option value="default">Luna 蓝</option><option value="olive">Luna 橄榄绿</option>
           <option value="silver">Luna 银色</option><option value="classic">Windows 经典</option>
@@ -72,27 +72,35 @@
     <div class="content">
 <aside class="leftcol nav-mode static-ssr" id="sidebar" aria-label="馆藏分类">
 <div class="col-title">选择一个类别</div>
-<section class="cat"><a class="catname" href="../locations.html"><span class="cat-icon"><img src="../assets/side/map_of_martinaise.png" alt=""></span><span class="cat-label">对话 · 按地点</span></a><div class="links"><a href="../locations/whirling.html">飞旋旅社 · WHIRLING</a><a href="../locations/whirling-f2.html">飞旋旅社F2 · WHIRLING F2</a><a href="../locations/whirling-f1.html">飞旋旅社F1 · WHIRLING F1</a><a href="../locations.html" class="more">（共 39 组）…</a><a href="../conversations.html">全部会话</a><a href="../orbs.html">场景交互点（42 组）</a></div></section>
+<section class="cat"><a class="catname" href="../locations.html"><span class="cat-icon"><img src="../assets/side/map_of_martinaise.png" alt=""></span><span class="cat-label">对话 · 按地点</span></a><div class="links"><a href="../locations/whirling.html">飞旋旅社</a><a href="../locations/whirling-f2.html">飞旋旅社F2</a><a href="../locations/whirling-f1.html">飞旋旅社F1</a><a href="../locations.html" class="more">（共 39 组）…</a><a href="../conversations.html">全部会话</a><a href="../orbs.html">场景交互点（42 组）</a></div></section>
 <section class="cat"><a class="catname" href="../tasks.html"><span class="cat-icon"><img src="../assets/side/lieutenants_notebook.png" alt=""></span><span class="cat-label">任务 · Tasks</span></a><div class="links"><a href="../tasks.html">任务说明与子任务</a><a href="../areas.html">地点名称（20）</a></div></section>
-<section class="cat"><a class="catname" href="../characters.html"><span class="cat-icon portrait"><img src="../assets/side/portrait_you.png" alt=""></span><span class="cat-label">角色 · Characters</span></a><div class="links"><a href="../actors/395.html">金·曷城 · Kim Kitsuragi</a><a href="../actors/396.html">你 · You</a><a href="../actors/7.html">阳台上的吸烟者 · Smoker on the Balcony</a><a href="../characters.html" class="more">（共 127 人）…</a><a href="../interactables.html">可对话物体（167）</a><a href="../other-actors.html">其他（98）</a></div></section>
+<section class="cat"><a class="catname" href="../characters.html"><span class="cat-icon portrait"><img src="../assets/side/portrait_you.png" alt=""></span><span class="cat-label">角色 · Characters</span></a><div class="links"><a href="../actors/395.html">金·曷城</a><a href="../actors/396.html">你</a><a href="../actors/7.html">阳台上的吸烟者</a><a href="../characters.html" class="more">（共 127 人）…</a><a href="../interactables.html">可对话物体（167）</a><a href="../other-actors.html">其他（98）</a></div></section>
 <section class="cat"><a class="catname" href="../skills.html"><span class="cat-icon portrait"><img src="../assets/side/portrait_logic.png" alt=""></span><span class="cat-label">技能 · Skills</span></a><div class="links"><a href="../skills.html">24 个技能</a><a href="../attributes.html">4 个属性</a></div></section>
 <section class="cat"><a class="catname" href="../thoughts.html"><span class="cat-icon"><img src="../assets/side/remote_viewer_icon.png" alt=""></span><span class="cat-label">思维阁 · Thought Cabinet</span></a><div class="links"><a href="../thoughts.html">全部思维与加成</a></div></section>
 <section class="cat"><a class="catname" href="../items.html"><span class="cat-icon"><img src="../assets/side/neck_tie.png" alt=""></span><span class="cat-label">物品 · Items</span></a><div class="links"><a href="../items.html">物品名称与描述</a></div></section>
 <section class="cat"><a class="catname" href="../newspapers.html"><span class="cat-icon"><img src="../assets/side/book_codex_urik.png" alt=""></span><span class="cat-label">其他叙事 · Archive</span></a><div class="links"><a href="../newspapers.html">结局报刊（17）</a><a href="../archetypes.html">人物原型（4）</a><a href="../eastereggs.html">彩蛋文本（58）</a><a href="../code-groups.html" class="more">内部代码对话（11 组）</a><a href="../orphans.html" class="more">语言包独立词条（2,073）</a></div></section>
 </aside>
       <section class="rightcol static-ssr" id="main" aria-live="polite">
-<div class="breadcrumb"><a href="../index.html">主页</a> &gt; <a href="../skills.html">技能</a> &gt; 鬼祟玲珑</div><h1 class="page-title">鬼祟玲珑</h1><div class="page-subtitle">Savoir Faire</div><hr class="rule"><div class="detail-head"><img class="thumb large" src="../app/assets/portraits/portrait_savoir-faire.png" alt="鬼祟玲珑" onerror="this.style.display='none'"><div class="detail-title"><h1>鬼祟玲珑</h1><div class="english-name">Savoir Faire</div><div class="mono articy">0x0100000A00000032</div><div class="toolbar-row"><a class="xp-btn" href="../app/index.html#search?actor=417">查看 507 条关联台词</a><a class="fav" href="../app/index.html#actor/417" title="在交互式档案馆收藏">☆ 收藏</a></div></div></div><div class="bonus-section"><h3>说明</h3><div class="game-text zh"></div><div class="game-text en">Sneak under their noses. Stun with immense panache.</div></div><div class="bonus-section"><h3>完整描述</h3><div class="game-text zh">适合：杂技演员；盗贼；不招人待见的爱显摆之人
+<div class="breadcrumb"><a href="../index.html">主页</a> &gt; <a href="../skills.html">技能</a> &gt; 鬼祟玲珑</div><h1 class="page-title">鬼祟玲珑</h1><div class="page-subtitle">Savoir Faire</div><hr class="rule"><div class="detail-head"><img class="thumb large" src="../app/assets/portraits/portrait_savoir-faire.png" alt="鬼祟玲珑" onerror="this.style.display='none'"><div class="detail-title"><h1>鬼祟玲珑</h1><div class="english-name">Savoir Faire</div><div class="mono articy">0x0100000A00000032</div><div class="toolbar-row"><a class="xp-btn" href="../app/index.html#search?actor=417">查看 507 条关联台词</a><a class="fav" href="../app/index.html#actor/417" title="在交互式档案馆收藏">☆ 收藏</a></div></div></div><div class="bonus-section"><h3>说明</h3><div class="game-text zh primary"></div><div class="game-text en alt">Sneak under their noses. Stun with immense panache.</div></div><div class="bonus-section"><h3>完整描述</h3><div class="game-text zh primary">适合：杂技演员；盗贼；不招人待见的爱显摆之人
 
 鬼祟玲珑敦促你超越自我：你要到达迪斯科的境界。以萨马拉拳击的架势掠过人群，再以出人意料的杂技动作翻滚回原地。它让你的脚步悄无声息，让你的舞步令人心醉神迷，让你能在罪犯不知不觉中探囊取物，获取关键证据。它还能让你的警察生涯变得更酷，毕竟你展现的运动天赋一定能给全体市民留下深刻印象。
 
-高等级的鬼祟玲珑会让你成为酷炫之王——这就意味着成为瑞瓦肖最新潮的混球。在你准备秀翻全场之前，没人能看到你的身影；而当你登场之时，无论在场的各位是否愿意，他们都要见证你的整套精彩演出。等级过低的反应速度会导致你沦为笨手笨脚，软弱无能的警察，就连接住搭档扔过来的钥匙都可能会被砸瞎一只眼睛。</div><div class="game-text en">COOL FOR: ACROBATS. THIEVES. UNBEARABLE SHOW-OFFS.
+高等级的鬼祟玲珑会让你成为酷炫之王——这就意味着成为瑞瓦肖最新潮的混球。在你准备秀翻全场之前，没人能看到你的身影；而当你登场之时，无论在场的各位是否愿意，他们都要见证你的整套精彩演出。等级过低的反应速度会导致你沦为笨手笨脚，软弱无能的警察，就连接住搭档扔过来的钥匙都可能会被砸瞎一只眼睛。</div><div class="game-text hant alt">適合：雜技演員；盜賊；令人無法忍耐的炫耀者
+
+鬼祟玲瓏敦促你超越自我：你要到達迪斯可的境界。以薩馬拉拳擊的架勢掠過人群，再以出人意料的雜技動作翻滾回原地。它讓你的腳步悄無聲息，讓你的舞步令人心醉神迷，讓你能在罪犯不知不覺中探囊取物，獲取關鍵證據。它還能讓你的員警生涯變得更酷，畢竟你展現的運動天賦一定能給全體市民留下深刻印象。
+
+高等級的鬼祟玲瓏會讓你成為酷炫之王—－這就意味著成為瑞瓦肖最新潮的混球。在你準備秀翻全場之前，沒人能看到你的身影；而當你登場之時，無論在場的各位是否願意，他們都要見證你的整套精彩演出。等級過低的鬼祟玲瓏會導致你淪為笨手笨腳，軟弱無能的員警，就連接住搭檔扔過來的鑰匙都可能會被砸瞎一隻眼睛。</div><div class="game-text ja alt">こんな人向け：曲芸師。泥棒。耐えがたいほどの目立ちたがり屋。
+
+〈才覚〉は、あなたが実際のあなたよりよいものになること、すなわち“ディスコ”であることを求める。サマラ式ボクシングのスタイルで人波をかいくぐり、意表を突くアクロバットで裏口から転がり出ろ！ 忍び歩きやグルーヴィーなダンスはお手のもの。さらには、犯人から重要な証拠を盗み取れるようになる。抜群の運動センスで市民をうならせる、クールな刑事になれるだろう。
+
+〈才覚〉が高レベルになると、あなたはキング・オブ・クールになる。つまり、レヴァショールで一番スタイリッシュな馬鹿だ。自分のタイミングで登場を決めたら、否応なしに周囲の視線を釘づけにする。〈才覚〉のレベルが低いと、どじな刑事としてくすぶるしかない。相棒が投げた鍵すらまともに受け取れず、片眼を潰すことになるだろう。</div><div class="game-text en alt">COOL FOR: ACROBATS. THIEVES. UNBEARABLE SHOW-OFFS.
 
 Savoir Faire urges you to be better than you are: it urges you to be disco. Slip by others in Samaran boxing style, then tumble out the back with unexpected acrobatics. It enables you to move with silent footsteps, to groove to a good beat, and to lift useful evidence off perps without them noticing. It also makes you a cooler cop, whose athletic flair will certainly impress the citizenry.
 
 At high levels, Savoir Faire will make you the King of Cool – which is as much to say, the most stylish douchebag in Revachol. Nobody will see you until you’re ready to be seen; and then, they’ll get the full treatment, whether they want it or not. At low levels, however, you’ll be a bumbling, feckless cop unable to catch a pair of keys thrown by your partner without losing an eye.</div></div>
       </section>
     </div>
-    <footer class="statusbar"><span id="statusText">就绪</span><span id="statusCount"></span><span>中文为主 / 英文对照</span></footer>
+    <footer class="statusbar"><span id="statusText">就绪</span><span id="statusCount"></span><span id="langStatus">当前为中文语言，已勾选繁体中文、日文、英文对照</span></footer>
   </main>
 </div>
 <script>window.DE_DIALOGUES={};window.DE_SEARCH=[];window.DE_APP_BASE="../app/";window.DE_STATIC_ROUTE="actor/417";</script>

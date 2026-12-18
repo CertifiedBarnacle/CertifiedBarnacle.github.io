@@ -3,8 +3,12 @@
   "sources": {
     "englishDialogue": "DialogueDatabase (dialoguebundle)",
     "chineseDialogue": "DialoguesLockitChinese",
+    "traditionalDialogue": "DialoguesLockitTraditional Chinese",
+    "japaneseDialogue": "DialoguesLockitJapanese",
     "englishGeneral": "GeneralLockitEnglish",
-    "chineseGeneral": "GeneralLockitChinese"
+    "chineseGeneral": "GeneralLockitChinese",
+    "traditionalGeneral": "GeneralLockitTraditional Chinese",
+    "japaneseGeneral": "GeneralLockitJapanese"
   },
   "excluded": [
     "物品数值加成与效果",
@@ -44,6 +48,12 @@
     "codeGroups": 11,
     "orphanDialogueTerms": 2073,
     "chineseDialogueTermsMatched": 72706,
-    "chineseDialogueTermsTotal": 74779
+    "chineseDialogueTermsTotal": 74779,
+    "traditionalDialogueTermsMatched": 72615,
+    "traditionalDialogueTermsTotal": 74778,
+    "traditionalNonEmptyDialogue": 74685,
+    "japaneseDialogueTermsMatched": 72794,
+    "japaneseDialogueTermsTotal": 73746,
+    "japaneseNonEmptyDialogue": 73746
   }
 }
