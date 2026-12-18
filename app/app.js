@@ -38,6 +38,12 @@
   if (typeof prefs.en !== "boolean") prefs.en = true;
   // 「显示条目 ID」改为默认不勾选：旧偏好中由旧默认值写入的 ids:true 不视为用户选择
   if (!prefs.idsChosen) prefs.ids = false;
+  // 语言直达链接：?lang=en / ?lang=zh 供搜索引擎与分享链接使用，访问后同步写入本机偏好
+  var urlLangParam = "";
+  try { urlLangParam = new URLSearchParams(location.search).get("lang") || ""; } catch (e) {}
+  if (urlLangParam === "en" || urlLangParam === "zh") {
+    if (prefs.lang !== urlLangParam) { prefs.lang = urlLangParam; writeStore("disco-prefs", prefs); }
+  } else { urlLangParam = ""; }
   var favorites = readStore("disco-favorites", {});
   var historyRows = readStore("disco-history", []);
 
@@ -161,11 +167,20 @@
     var lbl = el.querySelector(".lbl");
     if (lbl) lbl.textContent = text;
   }
+  function syncCanonical() {
+    var link = document.querySelector('link[rel="canonical"]');
+    if (!link) return;
+    var base = link.getAttribute("data-zh");
+    if (!base) { base = (link.getAttribute("href") || "").replace(/[?&]lang=[^&]*/g, ""); if (base) link.setAttribute("data-zh", base); }
+    if (!base) return;
+    link.setAttribute("href", (urlLangParam === "en" && isEn()) ? base + (base.indexOf("?") >= 0 ? "&" : "?") + "lang=en" : base);
+  }
   function applyChromeLang() {
     var en = isEn();
     var root = document.documentElement;
     root.lang = en ? "en" : "zh-CN";
     root.setAttribute("data-lang", prefs.lang);
+    syncCanonical();
     var title = tr("瑞瓦肖城档案馆 · 极乐迪斯科文案库", "Revachol Archive · Disco Elysium Text Library");
     document.title = title;
     var winTitle = document.getElementById("windowTitle");
@@ -774,7 +789,10 @@
     favRegistry={};applyPrefs();var r=currentRoute();renderSidebar(r.name);searchInput.value=r.query.get('q')||searchInput.value;
     var title=tr('瑞瓦肖城档案馆 · 极乐迪斯科文案库','Revachol Archive · Disco Elysium Text Library');document.getElementById('windowTitle').textContent=title;document.title=title;
     if(r.name==='home')home();else if(r.name==='index')indexPage();else if(r.name==='locations')locations();else if(r.name==='location')locationDetail(decodeURIComponent(r.parts[1]||''));else if(r.name==='orbs'||r.name==='code-groups')groupList(r.name);else if(r.name==='eastereggs')easterEggs();else if(r.name==='orb'||r.name==='codegroup')groupDetail(r.name==='orb'?'orbs':'code-groups',decodeURIComponent(r.parts[1]||''));else if(r.name==='tasks')conversations(true);else if(r.name==='conversations')conversations(false);else if(r.name==='conv')conversation(r.parts[1],r);else if(r.name==='actors')actorList();else if(r.name==='interactables')actorList('interactables');else if(r.name==='other-actors'||r.name==='empty-actors')otherActors();else if(r.name==='skills')actorList('skills');else if(r.name==='attributes')actorList('attributes');else if(r.name==='actor')actorDetail(r.parts[1]);else if(r.name==='thoughts')thoughtList();else if(r.name==='thought')thoughtDetail(r.parts[1]);else if(r.name==='items')itemList();else if(r.name==='item')itemDetail(r.parts[1]);else if(['newspapers','areas','archetypes'].indexOf(r.name)>=0&&r.parts[1]!=null)simpleDetail(r.name,r.parts[1]);else if(['newspapers','areas','archetypes'].indexOf(r.name)>=0)simpleList(r.name);else if(r.name==='orphans')orphans();else if(r.name==='options')options();else if(r.name==='support')support();else if(r.name==='favorites')favoritesPage();else if(r.name==='history')historyPage();else if(r.name==='search')searchPage(r);else if(r.name==='other')other();else notFound();
-    var pageHeading=main.querySelector('h1');saveHistory(r,pageHeading?pageHeading.textContent:title);document.querySelector('.rightcol').scrollTop=0;
+    var pageHeading=main.querySelector('h1');var headingText=pageHeading?pageHeading.textContent.trim():'';
+    var siteTitle=tr('瑞瓦肖城档案馆 · 极乐迪斯科文案库','Revachol Archive · Disco Elysium Text Library');
+    document.title=(r.name==='home'||!headingText)?siteTitle:(headingText+' · '+siteTitle);
+    saveHistory(r,headingText||title);document.querySelector('.rightcol').scrollTop=0;
   }
   function submitSearch(){
     var r=currentRoute();var q=(r.name==='search'&&document.getElementById('resultQuery')?document.getElementById('resultQuery').value:searchInput.value).trim();var params=new URLSearchParams(r.name==='search'?r.raw.split('?')[1]||'':'');
@@ -788,7 +806,7 @@
   });
   document.addEventListener('change',function(e){
     if(e.target.id==='themeSelect'){applyTheme(e.target.value);return;}
-    if(e.target.hasAttribute('data-lang-pref')){prefs.lang=e.target.value==='en'?'en':'zh';writeStore('disco-prefs',prefs);searchSignature='';render();return;}
+    if(e.target.hasAttribute('data-lang-pref')){prefs.lang=e.target.value==='en'?'en':'zh';writeStore('disco-prefs',prefs);if(urlLangParam){urlLangParam='';try{var u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}}searchSignature='';render();return;}
     if(e.target.hasAttribute('data-size-pref')){prefs[e.target.getAttribute('data-size-pref')]=e.target.value;writeStore('disco-prefs',prefs);applyPrefs();return;}
     if(e.target.hasAttribute('data-pref')){var pk=e.target.getAttribute('data-pref');prefs[pk]=e.target.checked;if(pk==='ids')prefs.idsChosen=true;writeStore('disco-prefs',prefs);searchSignature='';applyPrefs();render();return;}
     if(e.target.hasAttribute('data-route-sort')){var route=currentRoute(),query=new URLSearchParams(route.query);query.set('sort',e.target.value);query.delete('p');go(route.path+'?'+query.toString());return;}
